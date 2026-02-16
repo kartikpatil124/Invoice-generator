@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>DASHBOARD // INVOICE TERMINAL</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="invoice.css">
+    <style>
+        /* Dashboard specific overrides */
+        #dash-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .db-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .db-table th,
+        .db-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .db-table th {
+            color: var(--primary-accent);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .db-table tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: rgba(0, 255, 148, 0.1);
+            color: var(--success-color);
+            font-size: 12px;
+            border: 1px solid var(--success-color);
+        }
+
+        .actions-cell {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-small {
+            padding: 5px 10px;
+            font-size: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+        }
+
+        .btn-small:hover {
+            background: var(--primary-accent);
+            color: #000;
+        }
+
+        .btn-icon {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            padding: 5px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- TRADING ANIMATION -->
+    <canvas id="bg-animation"></canvas>
+
+    <form style="width: 1000px;">
+        <!-- HEADER -->
+        <div class="main-title">
+            <span style="color: var(--primary-accent);">&lt;DASHBOARD&gt;</span>
+        </div>
+
+        <!-- CONTROLS -->
+        <div id="dash-controls">
+            <input type="button" value="+ NEW INVOICE" onclick="location.href='invoice.html'">
+            <div style="color: var(--text-secondary); align-self: center;">
+                MARKET STATUS: <span style="color: var(--success-color)">LIVE</span>
+            </div>
+        </div>
+
+        <!-- INVOICE LIST -->
+        <div class="header">RECENT TRANSACTIONS</div>
+        <div id="invoice-list">
+            <!-- Invoices will be populated here -->
+        </div>
+
+    </form>
+
+    <script src="dashboard.js"></script>
+    <script src="trading-bg.js"></script>
+</body>
+
+</html>

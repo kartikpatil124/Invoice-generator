@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>INVOICE TERMINAL // V1.0</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="invoice.css">
+
+  <!-- (PART E) PROGRESSIVE WEB APP -->
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="manifest" href="manifest.json">
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("worker.js", { scope: "/" }); // Service Worker
+      caches.open("invoice").then(cache => cache.addAll([
+        "invoice.css", "invoice.html", "invoice.js", "items.js", "trading-bg.js",
+        "logo.png", "manifest.json", "print.css", "print.html"
+      ]));
+    }
+  </script>
+</head>
+
+<body>
+  <!-- (PART 0) TRADING ANIMATION BACKGROUND -->
+  <canvas id="bg-animation"></canvas>
+
+  <form onsubmit="return invoice.print()">
+    <!-- (PART A) HEADER -->
+    <div class="main-title">
+      <span style="color: var(--primary-accent);">&lt;INVOICE_TERMINAL&gt;</span>
+    </div>
+
+    <div class="header">TRANSACTION DETAILS</div>
+    <div id="inRow">
+      <input type="text" id="inNum" placeholder="INVOICE ID (e.g. INV-001)" required>
+      <input type="date" id="inDate" required>
+    </div>
+    <textarea id="inBill" placeholder="BILL TO (CLIENT DETAILS)" required></textarea>
+
+    <!-- (PART B) ASSETS / ITEMS -->
+    <div class="header">ASSETS / SERVICES</div>
+    <div id="itemsList"></div>
+
+    <div id="itemsAdd" class="irow">
+      <input type="number" class="qty" min="1" placeholder="QTY">
+      <input type="text" class="item" list="itemsData" placeholder="ASSET NAME" onchange="invoice.price(this)">
+      <input type="number" class="price" min="0.00" step="0.01" placeholder="UNIT PRICE">
+      <input type="button" class="action" value="+" onclick="invoice.add(true)" title="ADD ASSET">
+    </div>
+    <datalist id="itemsData"></datalist>
+
+    <!-- (PART C) MARKET CAP / TOTALS -->
+    <div class="header">VALUATION</div>
+    <div id="totals">TOTAL VALUE: $0.00</div>
+
+    <!-- (PART D) EXECUTION CONTROLS -->
+    <label id="loader">
+      <input type="file" accept=".json" onchange="invoice.load()"> LOAD
+    </label>
+    <input type="button" value="DASHBOARD" onclick="location.href='dashboard.html'"
+      style="background: transparent; border: 1px solid var(--primary-accent); color: var(--primary-accent);">
+    <input type="button" value="SAVE LOCALLY" onclick="invoice.saveLocal()">
+    <input type="button" value="EXPORT JSON" onclick="invoice.save()">
+    <input type="submit" value="PRINT / PDF">
+    </div>
+  </form>
+
+  <script src="items.js"></script>
+  <script src="invoice.js"></script>
+  <script src="trading-bg.js"></script>
+</body>
+
+</html>
