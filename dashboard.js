@@ -60,7 +60,7 @@ const dashboard = {
     // (B) LOAD INVOICE INTO EDITOR
     load: (index) => {
         localStorage.setItem("current_edit_index", index);
-        location.href = `invoice.html?id=${index}`;
+        location.href = `index.html?id=${index}`;
     },
 
     // (C) DELETE INVOICE
